@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f6f7f9">
+	<title>Profile Skins — GitHub profile ideas</title>
+	<style>
+		:root{color-scheme:light;--ink:#17212b;--muted:#667085;--line:#e6e9ee;--paper:#fff;--canvas:#f6f7f9;--green:#238636;--blue:#0969da}
+		*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+		.wrap{width:min(1060px,calc(100% - 40px));margin:0 auto}.topbar{height:64px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center}.brand{font-weight:700;letter-spacing:-.03em}.brand span{color:var(--green)}
+		header{padding:48px 0 30px}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.055em;line-height:1.08;margin:0 0 12px}.intro{margin:0;color:var(--muted);max-width:570px;font-size:16px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:var(--green);font-size:11px;font-weight:700;margin-bottom:10px}
+		.layout{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(340px,.95fr);gap:22px;align-items:start;padding-bottom:58px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:14px;margin:0}.hint{font-size:12px;color:var(--muted)}
+		.choices{display:flex;gap:8px;flex-wrap:wrap;padding:16px 18px 0}.choice{font:inherit;font-size:13px;border:1px solid var(--line);color:#44505c;background:#fff;border-radius:7px;padding:7px 12px;cursor:pointer}.choice[aria-pressed="true"]{border-color:#238636;color:#176b2c;background:#f0fff4}.choice:focus-visible,button:focus-visible{outline:3px solid #80b8ff;outline-offset:2px}
+		.preview-area{padding:16px 18px 19px}.profile{border:1px solid var(--line);border-radius:9px;padding:23px;background:#fff;min-height:290px;overflow:hidden}.profile h2{margin:0 0 7px;font-size:23px;letter-spacing:-.035em}.profile p{margin:8px 0}.profile .bio{color:#5d6875}.profile .badges{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.badge{font-size:11px;border-radius:99px;background:#eef5ff;color:#225da8;padding:4px 9px}.profile .stats{border-top:1px solid #e8ebef;padding-top:13px;color:#667085;font-size:12px}.profile .hello{color:#238636;font-weight:650}
+		.skin-ocean{background:linear-gradient(145deg,#f0f8ff,#fff 60%);border-color:#cfe3f7}.skin-ocean h2{color:#155a91}.skin-ocean .badge{background:#dff2ff;color:#155a91}.skin-retro{background:#fffaf0;border-color:#e8d9b8;font-family:Georgia,serif}.skin-retro h2{color:#7a4c22}.skin-retro .badge{background:#f4e5c7;color:#714719}.skin-retro .hello{color:#a05b20}
+		.code-top{padding:12px 15px;border-bottom:1px solid #283342;background:#202936;display:flex;justify-content:space-between;align-items:center;color:#e5eaf0;font-size:12px}.code-top span{color:#aeb8c5}.copy{border:1px solid #465262;background:transparent;color:#fff;border-radius:6px;padding:5px 9px;font:inherit;cursor:pointer}.code{margin:0;padding:17px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:290px;background:#171e28;color:#dce5ef;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.code .heading{color:#8ac7ff}.code .link{color:#a6e3a1}.code .em{color:#f2c879}.note{font-size:12px;color:var(--muted);padding:11px 18px;border-top:1px solid var(--line)}
+		footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:12px}a{color:var(--blue)}
+		@media(max-width:760px){header{padding-top:36px}.layout{grid-template-columns:1fr}.profile,.code{min-height:0}.wrap{width:min(100% - 28px,620px)}}
+	</style>
+</head>
+<body>
+	<div class="topbar"><div class="wrap brand">profile<span>skins</span></div></div>
+	<main class="wrap">
+		<header>
+			<div class="eyebrow">A small profile playground</div>
+			<h1>Make your GitHub profile feel like you.</h1>
+			<p class="intro">Pick a skin to preview a profile README, then copy the Markdown and make it your own.</p>
+		</header>
+		<section class="layout" aria-label="Profile skin playground">
+			<div class="panel">
+				<div class="panel-head"><h2>Live preview</h2><span class="hint">Sample profile README</span></div>
+				<div class="choices" role="group" aria-label="Choose a profile skin">
+					<button class="choice" type="button" data-skin="classic" aria-pressed="true">Classic</button>
+					<button class="choice" type="button" data-skin="ocean" aria-pressed="false">Ocean</button>
+					<button class="choice" type="button" data-skin="retro" aria-pressed="false">Retro</button>
+				</div>
+				<div class="preview-area"><article class="profile" id="preview" aria-live="polite"></article></div>
+			</div>
+			<div class="panel">
+				<div class="panel-head"><h2>README.md</h2><span class="hint">Markdown</span></div>
+				<div class="code-top"><span>your-username / README.md</span><button class="copy" id="copy" type="button">Copy Markdown</button></div>
+				<pre class="code" id="code" aria-label="Markdown source"></pre>
+				<div class="note">Create a public repository with the same name as your GitHub username to use a profile README.</div>
+			</div>
+		</section>
+	</main>
+	<footer><div class="wrap">A starting point for your next profile README.</div></footer>
+	<script>
+		const skins={
+			classic:{className:'',markdown:'# Hi, I’m Alex 👋\n\n### Developer · learner · coffee enthusiast\n\nI build thoughtful things for the web and enjoy learning in public.\n\n- 🔭 Working on **small, useful projects**\n- 🌱 Learning **TypeScript and accessibility**\n- 💬 Ask me about **frontend development**\n\n`JavaScript`  `React`  `CSS`\n\n---\n\n📫 [Say hello](https://github.com/) · ✨ 12 repositories · 👥 84 followers',html:'<p class="hello">Hello, world! 👋</p><h2>Hi, I’m Alex</h2><p class="bio">Developer · learner · coffee enthusiast</p><p>I build thoughtful things for the web and enjoy learning in public.</p><div class="badges"><span class="badge">JavaScript</span><span class="badge">React</span><span class="badge">CSS</span></div><p>🔭 Working on <strong>small, useful projects</strong><br>🌱 Learning <strong>TypeScript and accessibility</strong></p><div class="stats">📫 Say hello &nbsp;·&nbsp; ✨ 12 repositories &nbsp;·&nbsp; 👥 84 followers</div>'},
+			ocean:{className:'skin-ocean',markdown:'# 🌊 Alex Morgan\n\n> Building a kinder, more accessible web.\n\n### Currently exploring\n- TypeScript, design systems, and open source\n- Tiny tools that make everyday work easier\n\n### Tools I reach for\n`React` · `Node.js` · `Figma`\n\n[🌐 Website](https://example.com)  ·  [💼 Projects](https://github.com/)',html:'<p class="hello">Building a kinder, more accessible web.</p><h2>🌊 Alex Morgan</h2><p class="bio">Curious developer making useful things for the web.</p><p><strong>Currently exploring</strong><br>TypeScript, design systems, and open source</p><p><strong>Tools I reach for</strong></p><div class="badges"><span class="badge">React</span><span class="badge">Node.js</span><span class="badge">Figma</span></div><div class="stats">🌐 Website &nbsp;·&nbsp; 💼 Projects</div>'},
+			retro:{className:'skin-retro',markdown:'# ✦ Alex Morgan ✦\n\n*Developer with a soft spot for the classics.*\n\n━━━━━━━━━━━━━━━━━━━━\n\n**A little about me**\n\nI like clean code, old bookstores, and making the internet a friendlier place.\n\n✿ Currently learning: **Go**\n✿ Favorite stack: **HTML · CSS · JavaScript**\n\n`✧` [Find me on GitHub](https://github.com/) `✧`',html:'<p class="hello">✦ A little corner of the internet ✦</p><h2>✧ Alex Morgan ✧</h2><p class="bio"><em>Developer with a soft spot for the classics.</em></p><p><strong>A little about me</strong></p><p>I like clean code, old bookstores, and making the internet a friendlier place.</p><div class="badges"><span class="badge">✿ Learning Go</span><span class="badge">HTML · CSS · JS</span></div><div class="stats">✧ Find me on GitHub ✧</div>'}
+		};
+		const preview=document.getElementById('preview'),code=document.getElementById('code');let current='classic';
+		function selectSkin(name){current=name;const skin=skins[name];preview.className='profile '+skin.className;preview.innerHTML=skin.html;code.textContent=skin.markdown;document.querySelectorAll('.choice').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.skin===name)));}
+		document.querySelectorAll('.choice').forEach(button=>button.addEventListener('click',()=>selectSkin(button.dataset.skin)));
+		document.getElementById('copy').addEventListener('click',async event=>{const button=event.currentTarget;try{await navigator.clipboard.writeText(skins[current].markdown);button.textContent='Copied!';setTimeout(()=>button.textContent='Copy Markdown',1400)}catch{button.textContent='Select and copy';setTimeout(()=>button.textContent='Copy Markdown',1800)}});
+		selectSkin('classic');
+	</script>
+</body>
+</html>
